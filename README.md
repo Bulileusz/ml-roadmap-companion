@@ -16,6 +16,23 @@ make dev        # uvicorn :8000 + Vite :5173 (do pracy nad kodem)
 make run        # build frontu i cała apka na :8000 (do codziennego używania)
 ```
 
+### Jednym kliknięciem
+
+```
+make shortcut   # raz: skrót „ML Roadmap" na pulpicie i w menu Start Windows
+make app        # to samo, co robi skrót — z terminala
+make app-stop   # zatrzymanie serwera chodzącego w tle
+```
+
+Skrót stawia serwer na `http://127.0.0.1:8765` i otwiera apkę w osobnym oknie,
+bez kart i paska adresu. Drugie kliknięcie tylko otwiera okno — serwer z pierwszego
+chodzi dalej, aż go zatrzymasz albo wylogujesz się z Windows. Frontend przebudowuje
+się sam, gdy źródła są nowsze niż ostatni build. Gdy start się nie uda, zamiast
+ciszy otwiera się Notatnik z `data/app.log`.
+
+Port jest inny niż w `make run`, żeby serwer żyjący w tle nie blokował `make dev`.
+Skrót usuwa `scripts/install-shortcut.sh remove`.
+
 `make help` wypisuje wszystkie komendy. Baza (`data/roadmap.db`) tworzy się,
 migruje i seeduje sama przy pierwszym starcie; obok pojawiają się pliki WAL —
 to normalne, są ignorowane przez git.
@@ -179,6 +196,7 @@ frontend/
   src/components/ prymitywy UI i komponenty widoków
   src/routes/     ekrany
   src/styles/     theme.css — jedyne źródło prawdy dla designu
+scripts/          start apki jednym poleceniem i instalator skrótu Windows
 content/          materiały w Markdownie, wczytywane przy starcie
 data/             roadmap.db i migawki (nieśledzone w git)
 docs/             notatki projektowe
