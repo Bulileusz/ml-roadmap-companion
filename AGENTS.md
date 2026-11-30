@@ -10,6 +10,7 @@ Wszystko przez `make` z korzenia repo (`make help` wypisuje listę):
 - Testy: `make test` (pytest + vitest), osobno `make test-backend` / `make test-frontend`
 - Lint: `make lint` (ruff check + format --check, tsc, eslint), formatowanie: `make format`
 - Produkcyjnie lokalnie: `make run` — build frontu i uvicorn serwujący całość na :8000
+- Codzienne używanie: `make app` (`scripts/app.sh`) — serwer w tle na :8765 i okno aplikacji; to samo woła skrót Windows zakładany przez `make shortcut`. **Port 8765 to żywa apka na prawdziwej bazie: nie testuj na niej i nie zatrzymuj jej bez pytania.**
 - **Ręczne sprawdzenie apki: `make smoke`** (baza w /tmp, port 8001). Nigdy `make run` do prób — pisze do prawdziwej historii nauki. Ścieżkę bazy nadpisuje `ML_ROADMAP_DB`.
 - Po zmianie `backend/api/schemas.py`: `make api-types` (przepisuje kontrakt na `frontend/src/api/schema.d.ts`; CI pilnuje, że są zgodne)
 

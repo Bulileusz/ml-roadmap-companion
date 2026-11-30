@@ -2,7 +2,8 @@
 # pamiętania, z którego katalogu się ją odpala i którym Pythonem.
 .DEFAULT_GOAL := help
 .PHONY: help setup dev dev-backend dev-frontend test test-backend test-frontend \
-        lint lint-backend lint-frontend format build run api-types clean
+        lint lint-backend lint-frontend format build run smoke app app-stop \
+        shortcut api-types clean
 
 PY := .venv/bin/python
 UV := uv
@@ -58,6 +59,15 @@ build: ## Produkcyjny build frontendu do frontend/dist
 run: build ## Cała apka na jednym porcie (uvicorn serwuje też frontend/dist)
 	@echo "apka → http://127.0.0.1:8000"
 	cd backend && ../$(PY) -m uvicorn api.main:app --port 8000
+
+app: ## Apka do codziennej nauki: serwer na :8765 (jeśli nie chodzi) i okno
+	@scripts/app.sh
+
+app-stop: ## Zatrzymaj apkę odpaloną przez `make app` albo skrót Windows
+	@scripts/app.sh stop
+
+shortcut: ## Skrót „ML Roadmap" na pulpicie i w menu Start Windows (woła to, co `make app`)
+	@scripts/install-shortcut.sh
 
 smoke: build ## Cała apka na jednorazowej bazie w /tmp — NIE dotyka twoich danych
 	@echo "próbna apka → http://127.0.0.1:8001 (baza: /tmp/ml-roadmap-smoke.db)"
